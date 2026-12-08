@@ -41,52 +41,32 @@ Deeper reference docs live in [`references/`](references/):
 ## Project Organization
 
 ```
-├── LICENSE            <- Open-source license if one is chosen
-├── Makefile           <- Makefile with convenience commands like `make data` or `make train`
-├── README.md          <- The top-level README for developers using this project.
-├── data
-│   ├── external       <- Data from third party sources.
-│   ├── interim        <- Intermediate data that has been transformed.
-│   ├── processed      <- The final, canonical data sets for modeling.
-│   └── raw            <- The original, immutable data dump.
-│
-├── docs               <- A default mkdocs project; see www.mkdocs.org for details
-│
-├── models             <- Trained and serialized models, model predictions, or model summaries
-│
-├── notebooks          <- Jupyter notebooks. Naming convention is a number (for ordering),
-│                         the creator's initials, and a short `-` delimited description, e.g.
-│                         `1.0-jqp-initial-data-exploration`.
-│
-├── pyproject.toml     <- Project configuration file with package metadata for 
-│                         gridcast and configuration for tools like black
-│
-├── references         <- Data dictionaries, manuals, and all other explanatory materials.
-│
-├── reports            <- Generated analysis as HTML, PDF, LaTeX, etc.
-│   └── figures        <- Generated graphics and figures to be used in reporting
-│
-├── requirements.txt   <- The requirements file for reproducing the analysis environment, e.g.
-│                         generated with `pip freeze > requirements.txt`
-│
-├── setup.cfg          <- Configuration file for flake8
-│
-└── gridcast   <- Source code for use in this project.
-    │
-    ├── __init__.py             <- Makes gridcast a Python module
-    │
-    ├── config.py               <- Store useful variables and configuration
-    │
-    ├── dataset.py              <- Scripts to download or generate data
-    │
-    ├── features.py             <- Code to create features for modeling
-    │
-    ├── modeling                
-    │   ├── __init__.py 
-    │   ├── predict.py          <- Code to run model inference with trained models          
-    │   └── train.py            <- Code to train models
-    │
-    └── plots.py                <- Code to create visualizations
+├── gridcast/            <- Load-forecasting package (pip install -e .)
+│   ├── config.py        <- Path constants, DB connection, logging setup
+│   ├── dataset.py       <- Data loading (TimescaleDB, historical CSVs)
+│   ├── features.py      <- Python-side features (cyclical encoding, holidays)
+│   ├── modeling/        <- train.py (LightGBM -> MLflow), predict.py (registry -> predict)
+│   └── monitoring/      <- Drift checks and prediction logging
+├── lmp_model/           <- LMP pricing model package (pnode GNN)
+├── network_reference/   <- Re-runnable builders for the GNN topology
+├── maintenance/         <- Re-runnable gap fillers to run after an ingestion outage
+├── _archive/scripts/    <- Finished one-off scripts, kept as a record
+├── src/
+│   ├── producers/       <- Kafka producers (EIA-930, PJM, Open-Meteo)
+│   ├── consumers/       <- Kafka consumers -> TimescaleDB, plus table DDL
+│   ├── dbt/             <- Feature engineering SQL models
+│   ├── prefect/         <- Orchestration flows and deployments
+│   ├── api/             <- FastAPI prediction service
+│   └── dashboard/       <- Shiny dashboard
+├── models/              <- LMP GNN notebook
+├── notebooks/           <- EDA and exploration (0.NN-description.ipynb)
+├── references/          <- Architecture, schema, decisions, experiment logs
+├── reports/figures/     <- Generated figures
+├── tests/               <- pytest, mirrors package structure
+├── data/                <- raw / external / interim / processed (DVC-tracked)
+├── docker-compose.yml   <- Full stack on the Mac Mini
+├── Makefile             <- make install / data / features / test / lint / up
+└── pyproject.toml       <- Package metadata and tool config
 ```
 
 --------

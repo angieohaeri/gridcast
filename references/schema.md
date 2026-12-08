@@ -72,7 +72,7 @@ Index `(zone, time DESC)`.
 
 PJM `inst_load` (topic `inst_load`, `inst_load_producer.py` every 10 min): point-in-time telemetry at ~5-minute resolution, unlike `load`'s settled hourly `demand_mw`. Its own table because `load`'s `is_verified` assumes settlement. Why: near-term demand lags that `load`'s settlement lag can't support (`decisions.md`).
 
-**Retains only ~30 days** (2026-08-22: 29 days back works, 31+ raises `NoDataFoundException`), so the one-off backfill (`_archive/scripts/backfill_instantaneous_load.py`) took whatever was left of that window.
+**Retains only ~30 days** (2026-08-22: 29 days back works, 31+ raises `NoDataFoundException`), so the one-off backfill took whatever was left of that window. Outage holes inside the window: `maintenance/fill_inst_load_gaps.py`.
 
 Zones mapped to zone_ids at ingestion (`APS`→`AP`, `COMED`→`CE`, `DAYTON`→`DAY`). `PJM RTO` kept as `'RTO'`; the 3 regional aggregates and `'UG'` (an underground-asset category, not a zone) dropped.
 

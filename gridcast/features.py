@@ -1,9 +1,6 @@
 import holidays
 import numpy as np
 import pandas as pd
-import typer
-
-app = typer.Typer()
 
 horizons = (1, 24, 72)
 
